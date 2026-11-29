@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crear cuenta - TeleVault Mobile</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = { theme: { extend: { colors: {
+            navy: { 950: '#061325', 900: '#0A2540', 800: '#0F3460', 700: '#1E40AF' },
+            skybrand: { 50: '#F0F7FF', 100: '#E0F2FE', 200: '#BAE6FD', 400: '#38BDF8', 500: '#00B4D8', 600: '#0284C7', 700: '#0369A1' },
+            mint: { 400: '#34D399', 500: '#10B981', 600: '#059669', 700: '#047857' }
+        } } } }
+    </script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #F0F7FF; color: #0F172A; overflow-x: hidden; }
+        .debit-card-gradient { background: linear-gradient(135deg, #0A2540 0%, #0284C7 55%, #059669 100%); }
+        .fld { width: 100%; padding: 0.6rem 0.75rem; border-radius: 0.75rem; border: 1px solid #BAE6FD; background: rgba(240,247,255,.5); font-size: 0.75rem; color: #0A2540; outline: none; transition: .15s; }
+        .fld:focus { border-color: #00B4D8; box-shadow: 0 0 0 3px #BAE6FD; }
+        .fld::placeholder { color: #94A3B8; }
+        .lbl { display: block; font-size: 11px; font-weight: 700; color: #0A2540; margin-bottom: 0.25rem; }
+        .plan-opt:has(input:checked) { border-color: #10B981; background: rgba(209,250,229,.45); }
+    </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-skybrand-200 selection:text-navy-900">
+<div class="max-w-[390px] mx-auto min-h-screen bg-skybrand-50 shadow-2xl border-x border-skybrand-200 flex flex-col">
+
+    <header class="bg-navy-900 text-white sticky top-0 z-30 shadow-md px-3.5 py-2.5 flex items-center gap-2.5">
+        <a href="login.html" title="Volver al inicio de sesión" class="w-8 h-8 rounded-xl bg-navy-800 hover:bg-navy-700 text-skybrand-200 flex items-center justify-center flex-shrink-0">
+            <i class="fa-solid fa-arrow-left text-xs"></i>
+        </a>
+        <div class="w-8 h-8 rounded-xl bg-gradient-to-tr from-skybrand-600 to-mint-500 flex items-center justify-center flex-shrink-0">
+            <i class="fa-brands fa-telegram text-base"></i>
+        </div>
+        <div>
+            <div class="flex items-center gap-1.5">
+                <span class="text-sm font-black tracking-tight">TeleVault</span>
+                <span class="text-[9px] px-1.5 py-0.5 rounded bg-mint-500/20 text-mint-400 font-bold border border-mint-400/30">MOBILE</span>
+            </div>
+            <p class="text-[10px] text-skybrand-200 font-semibold">Crear cuenta nueva</p>
+        </div>
+    </header>
+
+    <div class="bg-gradient-to-r from-skybrand-100 to-mint-50 border-b border-skybrand-200 px-3.5 py-2">
+        <p class="text-[11px] text-navy-900 font-medium leading-snug">Registrate en un minuto y empezá con el plan gratuito. Si cambiás de idea, podés subir de plan después.</p>
+    </div>
+
+    <main class="p-3.5 flex-1">
+        <form id="reg-form" onsubmit="regApp.submit(event)" class="space-y-3.5" novalidate>
+
+            <div id="reg-error" class="hidden bg-rose-50 border border-rose-200 text-rose-600 rounded-xl p-2.5 text-[11px] font-semibold flex items-start gap-2">
+                <i class="fa-solid fa-triangle-exclamation mt-0.5"></i><span id="reg-error-text"></span>
+            </div>
+
+            <!-- Datos personales -->
+            <section class="bg-white rounded-2xl border border-skybrand-200 p-3.5 space-y-2.5">
+                <h2 class="text-xs font-black text-navy-900 flex items-center gap-1.5"><i class="fa-solid fa-id-card text-skybrand-600"></i> Datos personales</h2>
+                <div class="grid grid-cols-2 gap-2">
+                    <div><label class="lbl" for="r-nombre">Nombre</label><input id="r-nombre" class="fld" type="text" placeholder="Martina" autocomplete="given-name"></div>
+                    <div><label class="lbl" for="r-apellido">Apellido</label><input id="r-apellido" class="fld" type="text" placeholder="Gomez" autocomplete="family-name"></div>
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                    <div><label class="lbl" for="r-dni">DNI / Documento</label><input id="r-dni" class="fld" type="text" inputmode="numeric" placeholder="36458912"></div>
+                    <div><label class="lbl" for="r-nac">Fecha de nacimiento</label><input id="r-nac" class="fld" type="date"></div>
+                </div>
+                <div>
+                    <label class="lbl" for="r-pais">País</label>
+                    <select id="r-pais" class="fld">
+                        <option>Argentina</option><option>Chile</option><option>Uruguay</option><option>Paraguay</option>
+                        <option>Bolivia</option><option>Perú</option><option>Colombia</option><option>México</option><option>España</option><option>Otro</option>
+                    </select>
+                </div>
+            </section>
+
+            <!-- Contacto -->
+            <section class="bg-white rounded-2xl border border-skybrand-200 p-3.5 space-y-2.5">
+                <h2 class="text-xs font-black text-navy-900 flex items-center gap-1.5"><i class="fa-solid fa-envelope text-skybrand-600"></i> Contacto</h2>
+                <div>
+                    <label class="lbl" for="r-email">Correo electrónico</label>
+                    <input id="r-email" class="fld" type="email" placeholder="martina@correo.com" autocomplete="email">
+                    <p class="text-[10px] text-slate-500 mt-1 leading-snug">Con este correo vas a iniciar sesión.</p>
+                </div>
+                <div>
+                    <label class="lbl" for="r-tel">Teléfono (opcional)</label>
+                    <div class="flex gap-2">
+                        <select id="r-cod" class="fld" style="width:5.5rem">
+                            <option>+54</option><option>+56</option><option>+598</option><option>+595</option><option>+591</option><option>+51</option><option>+57</option><option>+52</option><option>+34</option>
+                        </select>
+                        <input id="r-tel" class="fld" type="tel" inputmode="tel" placeholder="261 555 1234">
+                    </div>
+                </div>
+            </section>
+
+            <!-- Seguridad -->
+            <section class="bg-white rounded-2xl border border-skybrand-200 p-3.5 space-y-2.5">
+                <h2 class="text-xs font-black text-navy-900 flex items-center gap-1.5"><i class="fa-solid fa-shield-halved text-skybrand-600"></i> Seguridad</h2>
+                <div>
+                    <label class="lbl" for="r-pass">Contraseña</label>
+                    <div class="relative">
+                        <input id="r-pass" class="fld" style="padding-right:2.5rem" type="password" placeholder="Mínimo 8 caracteres" autocomplete="new-password" oninput="regApp.strength(this.value)">
+                        <button type="button" onclick="regApp.togglePass()" title="Mostrar u ocultar" class="absolute right-2 top-1/2 -translate-y-1/2 w-7 h-7 rounded-lg text-skybrand-700 hover:bg-skybrand-100 flex items-center justify-center">
+                            <i id="r-eye" class="fa-solid fa-eye text-xs"></i>
+                        </button>
+                    </div>
+                    <div class="flex items-center gap-2 mt-1.5">
+                        <div class="flex-1 h-1.5 rounded-full bg-skybrand-100 overflow-hidden"><div id="str-bar" class="h-full w-0 bg-rose-400 transition-all"></div></div>
+                        <span id="str-text" class="text-[10px] font-bold text-slate-400 w-14 text-right">&nbsp;</span>
+                    </div>
+                </div>
+                <div>
+                    <label class="lbl" for="r-pass2">Repetir contraseña</label>
+                    <input id="r-pass2" class="fld" type="password" placeholder="Escribila otra vez" autocomplete="new-password">
+                </div>
+            </section>
+
+            <!-- Plan inicial -->
+            <section class="bg-white rounded-2xl border border-skybrand-200 p-3.5 space-y-2">
+                <h2 class="text-xs font-black text-navy-900 flex items-center gap-1.5"><i class="fa-solid fa-gauge-high text-skybrand-600"></i> Elegí tu plan inicial</h2>
+                <label class="plan-opt flex items-center gap-2.5 p-2.5 rounded-xl border border-skybrand-200 cursor-pointer transition">
+                    <input type="radio" name="plan" value="p0" checked class="accent-mint-500">
+                    <div class="flex-1 min-w-0">
+                        <div class="text-xs font-extrabold text-navy-900 leading-tight">Indigente Digital</div>
+                        <div class="text-[10px] text-slate-500">35 KB/s • 2 offline/día</div>
+                    </div>
+                    <span class="text-xs font-black text-navy-900">Gratis</span>
+                </label>
+                <label class="plan-opt flex items-center gap-2.5 p-2.5 rounded-xl border border-skybrand-200 cursor-pointer transition">
+                    <input type="radio" name="plan" value="p1" class="accent-mint-500">
+                    <div class="flex-1 min-w-0">
+                        <div class="text-xs font-extrabold text-navy-900 leading-tight">A Polenta y Datos Prestados</div>
+                        <div class="text-[10px] text-slate-500">55 KB/s • 5 offline/día</div>
+                    </div>
+                    <span class="text-xs font-black text-navy-900">$999/mes</span>
+                </label>
+                <label class="plan-opt flex items-center gap-2.5 p-2.5 rounded-xl border border-skybrand-200 cursor-pointer transition">
+                    <input type="radio" name="plan" value="p2" class="accent-mint-500">
+                    <div class="flex-1 min-w-0">
+                        <div class="text-xs font-extrabold text-navy-900 leading-tight">Me Sobran Monedas para el Bondi</div>
+                        <div class="text-[10px] text-slate-500">85 KB/s • 10 offline/día</div>
+                    </div>
+                    <span class="text-xs font-black text-navy-900">$2.499/mes</span>
+                </label>
+                <p class="text-[10px] text-slate-500 leading-snug">Los planes pagos se cobran desde la pasarela de pago, después de crear tu cuenta.</p>
+            </section>
+
+            <!-- Legales -->
+            <section class="space-y-2 px-0.5">
+                <label class="flex items-start gap-2 text-[11px] text-slate-600 font-medium cursor-pointer select-none">
+                    <input type="checkbox" id="r-terms" class="w-4 h-4 mt-0.5 rounded accent-mint-500">
+                    <span>Acepto los <a href="#" class="font-bold text-skybrand-700 underline">Términos y condiciones</a> y la <a href="#" class="font-bold text-skybrand-700 underline">Política de privacidad</a>.</span>
+                </label>
+                <label class="flex items-start gap-2 text-[11px] text-slate-600 font-medium cursor-pointer select-none">
+                    <input type="checkbox" id="r-news" class="w-4 h-4 mt-0.5 rounded accent-mint-500">
+                    <span>Quiero recibir avisos sobre mis descargas y novedades de TeleVault.</span>
+                </label>
+            </section>
+
+            <button id="reg-btn" type="submit" class="w-full py-3 rounded-xl bg-mint-500 hover:bg-mint-600 text-navy-950 font-black text-xs flex items-center justify-center gap-2 shadow-sm active:scale-[0.99] transition">
+                <i class="fa-solid fa-user-plus"></i> <span>Crear mi cuenta</span>
+            </button>
+        </form>
+
+        <p class="text-center text-xs text-slate-600 mt-5 pb-6">
+            ¿Ya tenés cuenta?
+            <a href="login.html" class="font-extrabold text-skybrand-700 hover:underline">Iniciá sesión</a>
+        </p>
+    </main>
+</div>
+
+<script>
+    const regApp = {
+        togglePass() {
+            const a = document.getElementById('r-pass'), b = document.getElementById('r-pass2');
+            const show = a.type === 'password';
+            a.type = b.type = show ? 'text' : 'password';
+            document.getElementById('r-eye').className = show ? 'fa-solid fa-eye-slash text-xs' : 'fa-solid fa-eye text-xs';
+        },
+        strength(v) {
+            let s = 0;
+            if (v.length >= 8) s++;
+            if (/[A-Z]/.test(v) && /[a-z]/.test(v)) s++;
+            if (/\d/.test(v)) s++;
+            if (/[^A-Za-z0-9]/.test(v)) s++;
+            const bar = document.getElementById('str-bar'), txt = document.getElementById('str-text');
+            const lv = [['0%', 'bg-rose-400', '\u00a0'], ['25%', 'bg-rose-400', 'Débil'], ['50%', 'bg-amber-400', 'Media'], ['75%', 'bg-skybrand-500', 'Buena'], ['100%', 'bg-mint-500', 'Fuerte']];
+            const i = v ? Math.max(1, s) : 0;
+            bar.style.width = lv[i][0];
+            bar.className = 'h-full transition-all ' + lv[i][1];
+            txt.textContent = lv[i][2];
+        },
+        fail(msg) {
+            document.getElementById('reg-error-text').textContent = msg;
+            document.getElementById('reg-error').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        },
+        submit(e) {
+            e.preventDefault();
+            const v = id => document.getElementById(id).value.trim();
+            if (!v('r-nombre') || !v('r-email') || !v('r-pass')) return this.fail('Completá al menos nombre, correo y contraseña.');
+            if (v('r-pass') !== v('r-pass2')) return this.fail('Las contraseñas no coinciden. Revisalas e intentá de nuevo.');
+            if (!document.getElementById('r-terms').checked) return this.fail('Aceptá los términos y condiciones para crear tu cuenta.');
+            document.getElementById('reg-error').classList.add('hidden');
+            const btn = document.getElementById('reg-btn');
+            btn.disabled = true;
+            btn.innerHTML = '<div class="animate-spin rounded-full h-4 w-4 border-2 border-navy-950/30 border-t-navy-950"></div><span>Creando cuenta...</span>';
+            setTimeout(() => { window.location.href = 'login.html?registered=1'; }, 1000);
+        }
+    };
+</script>
+</body>
+</html>
