@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TeleVault Mobile - Plataforma de Contenido Telegram</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: {
+                            950: '#061325',
+                            900: '#0A2540',
+                            800: '#0F3460',
+                            700: '#1E40AF'
+                        },
+                        skybrand: {
+                            50: '#F0F7FF',
+                            100: '#E0F2FE',
+                            200: '#BAE6FD',
+                            400: '#38BDF8',
+                            500: '#00B4D8',
+                            600: '#0284C7',
+                            700: '#0369A1'
+                        },
+                        mint: {
+                            400: '#34D399',
+                            500: '#10B981',
+                            600: '#059669',
+                            700: '#047857'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F0F7FF;
+            color: #0F172A;
+            overflow-x: hidden;
+        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="min-h-screen pb-20 antialiased selection:bg-skybrand-200 selection:text-navy-900">
+
+    <!-- Contenedor viewport móvil (390px en escritorio, 100% en celular) -->
+    <div class="max-w-[390px] mx-auto min-h-screen bg-skybrand-50 shadow-2xl border-x border-skybrand-200 flex flex-col justify-between relative">
+
+        <div>
+            <!-- HEADER MOBILE -->
+            <header class="bg-navy-900 text-white sticky top-0 z-30 shadow-md">
+                <div class="px-3.5 py-2.5 flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-2 min-w-0">
+                        <div class="w-8 h-8 rounded-xl bg-gradient-to-tr from-skybrand-600 to-mint-500 flex items-center justify-center flex-shrink-0">
+                            <i class="fa-brands fa-telegram text-base"></i>
+                        </div>
+                        <div class="truncate">
+                            <div class="flex items-center gap-1.5">
+                                <span class="text-sm font-black tracking-tight">TeleVault</span>
+                                <span class="text-[9px] px-1.5 py-0.5 rounded bg-mint-500/20 text-mint-400 font-bold border border-mint-400/30">MOBILE</span>
+                            </div>
+                            <p id="mobile-plan-pill" class="text-[10px] text-amber-300 font-semibold truncate">
+                                Indigente Digital • 35 KB/s • 0/2 hoy
+                            </p>
+                        </div>
+                    </div>
+
+                    <button onclick="mobileApp.openPlansModal()" class="bg-mint-500 hover:bg-mint-600 text-navy-950 font-extrabold text-[11px] px-2.5 py-1.5 rounded-xl flex items-center gap-1 flex-shrink-0 active:scale-95 transition">
+                        <i class="fa-solid fa-gauge-high"></i> Planes
+                    </button>
+                </div>
+
+                <!-- FILTROS MULTIMEDIA HORIZONTALES -->
+                <div class="bg-navy-950/90 border-t border-navy-800 px-3 py-1.5 flex items-center gap-1.5 overflow-x-auto no-scrollbar text-[11px] font-semibold">
+                    <button data-type="all" onclick="mobileApp.setFilter('all', this)" class="filter-chip bg-skybrand-600 text-white px-2.5 py-1 rounded-lg whitespace-nowrap flex items-center gap-1">
+                        <i class="fa-solid fa-border-all text-[10px]"></i> Todos
+                    </button>
+                    <button data-type="video" onclick="mobileApp.setFilter('video', this)" class="filter-chip text-skybrand-200 hover:bg-navy-800 px-2.5 py-1 rounded-lg whitespace-nowrap flex items-center gap-1">
+                        <i class="fa-solid fa-video text-rose-400 text-[10px]"></i> Videos
+                    </button>
+                    <button data-type="pdf" onclick="mobileApp.setFilter('pdf', this)" class="filter-chip text-skybrand-200 hover:bg-navy-800 px-2.5 py-1 rounded-lg whitespace-nowrap flex items-center gap-1">
+                        <i class="fa-solid fa-file-pdf text-red-400 text-[10px]"></i> PDFs
+                    </button>
+                    <button data-type="photo" onclick="mobileApp.setFilter('photo', this)" class="filter-chip text-skybrand-200 hover:bg-navy-800 px-2.5 py-1 rounded-lg whitespace-nowrap flex items-center gap-1">
+                        <i class="fa-solid fa-image text-mint-400 text-[10px]"></i> Fotos
+                    </button>
+                    <button data-type="audio" onclick="mobileApp.setFilter('audio', this)" class="filter-chip text-skybrand-200 hover:bg-navy-800 px-2.5 py-1 rounded-lg whitespace-nowrap flex items-center gap-1">
+                        <i class="fa-solid fa-file-audio text-amber-400 text-[10px]"></i> Audios
+                    </button>
+                </div>
+            </header>
+
+            <!-- BANNER BIZARRO / HUMOR -->
+            <div class="bg-gradient-to-r from-skybrand-100 to-mint-50 border-b border-skybrand-200 px-3.5 py-2 flex items-center justify-between gap-2">
+                <p id="humor-text" class="text-[11px] text-navy-900 font-medium leading-snug">
+                    ¿Cansado de descargar a 35 KB/s? ¡Pagá el plan tope de gama y subí a unos gloriosos 85 KB/s!
+                </p>
+                <button onclick="mobileApp.nextHumor()" class="text-skybrand-700 font-bold text-[10px] bg-white px-2 py-1 rounded-lg border border-skybrand-200 flex-shrink-0">
+                    <i class="fa-solid fa-rotate"></i>
+                </button>
+            </div>
+
+            <!-- SELECTOR DE ESTADOS UX (PARA PRUEBAS Y CAPTURAS DEL INFORME) -->
+            <div class="px-3.5 pt-3">
+                <div class="bg-white rounded-xl border border-skybrand-200 p-2">
+                    <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1.5 flex items-center justify-between">
+                        <span>Estado de pantalla (UX)</span>
+                        <span id="state-badge" class="text-skybrand-600 font-extrabold">IDEAL</span>
+                    </div>
+                    <div class="grid grid-cols-4 gap-1 text-[10px] font-bold">
+                        <button onclick="mobileApp.setScreenState('ideal')" id="btn-state-ideal" class="state-btn py-1.5 rounded-lg bg-navy-900 text-mint-400">Ideal</button>
+                        <button onclick="mobileApp.setScreenState('loading')" id="btn-state-loading" class="state-btn py-1.5 rounded-lg bg-skybrand-50 text-navy-900">Cargando</button>
+                        <button onclick="mobileApp.setScreenState('empty')" id="btn-state-empty" class="state-btn py-1.5 rounded-lg bg-skybrand-50 text-navy-900">Vacío</button>
+                        <button onclick="mobileApp.setScreenState('error')" id="btn-state-error" class="state-btn py-1.5 rounded-lg bg-skybrand-50 text-navy-900">Error</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AVISO OFFLINE BIZARRO + CUPO DIARIO -->
+            <div class="px-3.5 pt-2.5 space-y-1.5">
+                <div class="bg-white rounded-xl border border-skybrand-200 p-2.5 flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-2 min-w-0">
+                        <i class="fa-solid fa-wifi text-amber-500 text-xs flex-shrink-0"></i>
+                        <p class="text-[10px] text-slate-600 leading-tight">
+                            <strong class="text-navy-900">Modo Offline Web:</strong> se guarda en tu biblioteca de la app (requiere internet para abrir la web).
+                        </p>
+                    </div>
+                    <span id="offline-counter" class="text-[10px] font-extrabold bg-mint-100 text-mint-800 px-2 py-0.5 rounded-full flex-shrink-0">
+                        0 offline
+                    </span>
+                </div>
+
+                <div id="quota-notice" class="bg-skybrand-100/70 rounded-xl border border-skybrand-200 px-2.5 py-1.5 flex items-center justify-between text-[10px] text-navy-900 font-semibold">
+                    <span id="daily-quota-text">Cupo offline hoy: 0 de 2 descargas usadas</span>
+                    <button onclick="mobileApp.openPlansModal()" class="text-skybrand-700 underline font-bold">Ampliar</button>
+                </div>
+            </div>
+
+            <!-- ÁREA DINÁMICA PRINCIPAL -->
+            <div id="mobile-main-area" class="p-3.5 space-y-3.5">
+                <!-- Se renderiza según estado y filtro -->
+            </div>
+        </div>
+
+        <!-- BARRA INFERIOR FIJA (CATÁLOGO / BIBLIOTECA OFFLINE) -->
+        <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] bg-navy-900 text-white border-t border-navy-800 px-4 py-2 flex items-center justify-around z-30">
+            <button onclick="mobileApp.switchTab('catalog')" id="tab-catalog" class="flex flex-col items-center gap-0.5 text-mint-400 text-[11px] font-bold py-1 px-4 rounded-xl">
+                <i class="fa-solid fa-compass text-sm"></i>
+                <span>Catálogo</span>
+            </button>
+            <button onclick="mobileApp.switchTab('library')" id="tab-library" class="flex flex-col items-center gap-0.5 text-skybrand-200 text-[11px] font-semibold py-1 px-4 rounded-xl relative">
+                <i class="fa-solid fa-bookmark text-sm"></i>
+                <span>Offline</span>
+                <span id="nav-lib-badge" class="absolute top-0.5 right-2 bg-mint-500 text-navy-950 text-[9px] font-black px-1.5 rounded-full">0</span>
+            </button>
+        </nav>
+    </div>
+
+    <!-- MODAL DE LOS 3 PLANES MOBILE -->
+    <div id="mobile-plans-modal" class="fixed inset-0 z-50 bg-navy-950/80 hidden items-end justify-center">
+        <div class="bg-white w-full max-w-[390px] rounded-t-3xl p-4 max-h-[82vh] overflow-y-auto border-t border-skybrand-200">
+            <div class="flex items-center justify-between pb-2.5 mb-3 border-b border-skybrand-100">
+                <div>
+                    <h3 class="text-sm font-black text-navy-900">Planes de Velocidad y Cupo</h3>
+                    <p class="text-[11px] text-slate-500">Velocidad lenta y tope diario de descargas offline</p>
+                </div>
+                <button onclick="mobileApp.closePlansModal()" class="w-8 h-8 rounded-full bg-skybrand-50 text-navy-900 flex items-center justify-center">
+                    <i class="fa-solid fa-xmark text-xs"></i>
+                </button>
+            </div>
+            <div id="mobile-plans-list" class="space-y-2.5"></div>
+        </div>
+    </div>
+
+    <script>
+        const CHISTES = [
+            "¿Cansado de descargar a 35 KB/s? ¡Pagá el plan tope de gama y subí a unos gloriosos 85 KB/s!",
+            "Guardado offline en la web: funciona bárbaro mientras tengas conexión a internet.",
+            "Plan Gratuito: 35 KB/s y solo 2 descargas offline por día. Elegí bien qué guardar."
+        ];
+
+        // 3 Planes: velocidad súper lenta + mejoras mínimas + límite diario de descargas offline (2, 5, 10)
+        const PLANES_MOBILE = [
+            {
+                id: 'p0',
+                nombre: 'Indigente Digital (WiFi de Plaza)',
+                precio: 'Gratis',
+                vel: '35 KB/s',
+                mejora: 'Plan estándar base',
+                maxDiario: 2,
+                ms: 2200,
+                desc: 'Velocidad súper lenta de 35 KB/s y máximo 2 descargas offline por día. Descargas a paso de tortuga.'
+            },
+            {
+                id: 'p1',
+                nombre: 'A Polenta y Datos Prestados',
+                precio: '$999/mes',
+                vel: '55 KB/s',
+                mejora: '+20 KB/s (mejora mínima)',
+                maxDiario: 5,
+                ms: 1750,
+                desc: 'Apenas 20 KB/s más rápido que el gratis (55 KB/s) y hasta 5 descargas offline por día.'
+            },
+            {
+                id: 'p2',
+                nombre: 'Me Sobran Monedas para el Bondi',
+                precio: '$2.499/mes',
+                vel: '85 KB/s',
+                mejora: '+30 KB/s (mejora mínima)',
+                maxDiario: 10,
+                ms: 1350,
+                desc: 'El plan más caro: alcanza los 85 KB/s y permite hasta 10 descargas offline por día.'
+            }
+        ];
+
+        const ITEMS_MOBILE = [
+            {
+                id: 201,
+                titulo: 'Curso de Patrones de Diseño & Clean Architecture 2026',
+                tipo: 'video',
+                tamanio: '1.45 GB',
+                fecha: 'Ayer, 18:30',
+                canal: '@ArquitecturaDevAR',
+                desc: 'Video HD con ejemplos de arquitectura, estados y vistas.',
+                img: 'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=600&q=80'
+            },
+            {
+                id: 202,
+                titulo: 'Manual de Anatomía Humana y Neurofisiología II',
+                tipo: 'pdf',
+                tamanio: '240.5 MB',
+                fecha: 'Hace 3 días',
+                canal: '@ApuntesMedicina',
+                desc: 'Documento PDF con esquemas y capítulos de estudio.',
+                img: 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=600&q=80'
+            },
+            {
+                id: 203,
+                titulo: 'Renders 3D y Planos de Edificio Residencial Moderno',
+                tipo: 'photo',
+                tamanio: '48.2 MB',
+                fecha: 'Hace 1 semana',
+                canal: '@Diseno3D_Files',
+                desc: 'Imágenes y planos de referencia del proyecto.',
+                img: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=600&q=80'
+            },
+            {
+                id: 206,
+                titulo: 'Podcast Exclusivo: Desarrollo Web en Latinoamérica',
+                tipo: 'audio',
+                tamanio: '112.0 MB',
+                fecha: 'Hace 4 días',
+                canal: '@TechPodcastLatam',
+                desc: 'Audio descargado desde canal de Telegram.',
+                img: 'https://images.unsplash.com/photo-1590602847861-f357a9332bbc?auto=format&fit=crop&w=600&q=80'
+            }
+        ];
+
+        class MobileApp {
+            constructor() {
+                this.plan = PLANES_MOBILE[0];
+                this.filter = 'all';
+                this.tab = 'catalog';
+                this.screenState = 'ideal';
+                this.humorIdx = 0;
+                this.offlineIds = [];
+                this.dailyDownloadsUsed = 0;
+                this.quotaAlertMsg = '';
+                this.progressMap = {};
+                this.updateHeaderAndQuota();
+                this.render();
+            }
+
+            nextHumor() {
+                this.humorIdx = (this.humorIdx + 1) % CHISTES.length;
+                document.getElementById('humor-text').textContent = CHISTES[this.humorIdx];
+            }
+
+            setFilter(type, btn) {
+                this.filter = type;
+                this.screenState = 'ideal';
+                this.quotaAlertMsg = '';
+                document.querySelectorAll('.filter-chip').forEach(b => {
+                    b.classList.remove('bg-skybrand-600', 'text-white');
+                    b.classList.add('text-skybrand-200');
+                });
+                btn.classList.remove('text-skybrand-200');
+                btn.classList.add('bg-skybrand-600', 'text-white');
+                this.render();
+            }
+
+            switchTab(tabName) {
+                this.tab = tabName;
+                this.screenState = 'ideal';
+                this.quotaAlertMsg = '';
+                const catBtn = document.getElementById('tab-catalog');
+                const libBtn = document.getElementById('tab-library');
+                if (tabName === 'catalog') {
+                    catBtn.className = 'flex flex-col items-center gap-0.5 text-mint-400 text-[11px] font-bold py-1 px-4 rounded-xl';
+                    libBtn.className = 'flex flex-col items-center gap-0.5 text-skybrand-200 text-[11px] font-semibold py-1 px-4 rounded-xl relative';
+                } else {
+                    libBtn.className = 'flex flex-col items-center gap-0.5 text-mint-400 text-[11px] font-bold py-1 px-4 rounded-xl relative';
+                    catBtn.className = 'flex flex-col items-center gap-0.5 text-skybrand-200 text-[11px] font-semibold py-1 px-4 rounded-xl';
+                }
+                this.render();
+            }
+
+            setScreenState(state) {
+                this.screenState = state;
+                document.querySelectorAll('.state-btn').forEach(b => {
+                    b.className = 'state-btn py-1.5 rounded-lg bg-skybrand-50 text-navy-900';
+                });
+                const active = document.getElementById(`btn-state-${state}`);
+                if (active) active.className = 'state-btn py-1.5 rounded-lg bg-navy-900 text-mint-400';
+                document.getElementById('state-badge').textContent = state.toUpperCase();
+                this.render();
+            }
+
+            openPlansModal() {
+                const list = document.getElementById('mobile-plans-list');
+                list.innerHTML = PLANES_MOBILE.map(p => {
+                    const active = p.id === this.plan.id;
+                    return `
+                        <div class="p-3 rounded-2xl border ${active ? 'border-mint-500 bg-mint-50/40' : 'border-skybrand-200 bg-white'}">
+                            <div class="flex items-center justify-between gap-2">
+                                <div class="flex items-center gap-1.5 flex-wrap">
+                                    <span class="text-[10px] font-extrabold px-2 py-0.5 rounded bg-navy-900 text-mint-400">${p.vel}</span>
+                                    <span class="text-[10px] font-extrabold px-2 py-0.5 rounded bg-skybrand-100 text-navy-900">${p.maxDiario} offline/día</span>
+                                </div>
+                                <span class="text-xs font-black text-navy-900">${p.precio}</span>
+                            </div>
+                            <div class="text-[10px] font-semibold text-skybrand-700 mt-1">${p.mejora}</div>
+                            <h4 class="text-xs font-extrabold text-navy-900 mt-0.5">${p.nombre}</h4>
+                            <p class="text-[11px] text-slate-500 mt-0.5 leading-snug">${p.desc}</p>
+                            <button onclick="mobileApp.selectPlan('${p.id}')" class="mt-2.5 w-full py-2 rounded-xl text-xs font-bold ${active ? 'bg-slate-200 text-slate-600' : 'bg-navy-900 text-mint-400'}">
+                                ${active ? 'Plan Activo' : 'Activar Plan'}
+                            </button>
+                        </div>
+                    `;
+                }).join('');
+                const modal = document.getElementById('mobile-plans-modal');
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            }
+
+            closePlansModal() {
+                const modal = document.getElementById('mobile-plans-modal');
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+
+            selectPlan(id) {
+                this.plan = PLANES_MOBILE.find(p => p.id === id) || PLANES_MOBILE[0];
+                this.quotaAlertMsg = '';
+                this.updateHeaderAndQuota();
+                this.closePlansModal();
+                this.render();
+            }
+
+            startDownload(id) {
+                if (this.progressMap[id] !== undefined || this.offlineIds.includes(id)) return;
+
+                if (this.dailyDownloadsUsed >= this.plan.maxDiario) {
+                    this.quotaAlertMsg = `Alcanzaste el límite de ${this.plan.maxDiario} descargas offline por día del plan "${this.plan.nombre}".`;
+                    this.render();
+                    return;
+                }
+
+                this.quotaAlertMsg = '';
+                this.progressMap[id] = 5;
+                this.render();
+
+                const stepMs = Math.max(150, Math.round(this.plan.ms / 5));
+                const timer = setInterval(() => {
+                    this.progressMap[id] = (this.progressMap[id] || 0) + 20;
+                    if (this.progressMap[id] >= 100) {
+                        clearInterval(timer);
+                        delete this.progressMap[id];
+                        if (!this.offlineIds.includes(id)) {
+                            this.offlineIds.push(id);
+                            this.dailyDownloadsUsed += 1;
+                        }
+                        this.updateBadges();
+                        this.updateHeaderAndQuota();
+                    }
+                    this.render();
+                }, stepMs);
+            }
+
+            removeOffline(id) {
+                this.offlineIds = this.offlineIds.filter(x => x !== id);
+                this.updateBadges();
+                this.render();
+            }
+
+            updateBadges() {
+                const n = this.offlineIds.length;
+                document.getElementById('offline-counter').textContent = `${n} offline`;
+                document.getElementById('nav-lib-badge').textContent = n;
+            }
+
+            updateHeaderAndQuota() {
+                document.getElementById('mobile-plan-pill').textContent =
+                    `${this.plan.nombre} • ${this.plan.vel} • ${this.dailyDownloadsUsed}/${this.plan.maxDiario} hoy`;
+                document.getElementById('daily-quota-text').textContent =
+                    `Cupo offline hoy: ${this.dailyDownloadsUsed} de ${this.plan.maxDiario} descargas usadas`;
+            }
+
+            render() {
+                const area = document.getElementById('mobile-main-area');
+
+                if (this.screenState === 'loading') {
+                    area.innerHTML = `
+                        <div class="bg-white rounded-2xl border border-skybrand-200 p-6 text-center space-y-2">
+                            <div class="inline-block animate-spin rounded-full h-8 w-8 border-4 border-skybrand-200 border-t-skybrand-600"></div>
+                            <p class="text-xs font-extrabold text-navy-900">Consultando canales de Telegram...</p>
+                            <p class="text-[11px] text-slate-500">Aplicando límite de ${this.plan.vel} y ${this.plan.maxDiario} descargas/día (${this.plan.nombre}).</p>
+                        </div>
+                    `;
+                    return;
+                }
+
+                if (this.screenState === 'error') {
+                    area.innerHTML = `
+                        <div class="bg-white rounded-2xl border border-rose-200 p-4 space-y-2.5">
+                            <div class="flex items-center gap-2 text-rose-600">
+                                <i class="fa-solid fa-triangle-exclamation text-sm"></i>
+                                <h3 class="text-xs font-black">Se cortó la conexión con el proxy de Telegram</h3>
+                            </div>
+                            <p class="text-[11px] text-slate-600 leading-relaxed">
+                                No pudimos completar la consulta ni la descarga, pero tu filtro actual, tu cupo diario (${this.dailyDownloadsUsed}/${this.plan.maxDiario}) y tu biblioteca offline se mantuvieron intactos.
+                            </p>
+                            <button onclick="mobileApp.setScreenState('ideal')" class="w-full py-2 rounded-xl bg-navy-900 text-mint-400 text-xs font-bold">
+                                Reintentar ahora
+                            </button>
+                        </div>
+                    `;
+                    return;
+                }
+
+                let list = this.tab === 'library'
+                    ? ITEMS_MOBILE.filter(i => this.offlineIds.includes(i.id))
+                    : ITEMS_MOBILE;
+
+                if (this.filter !== 'all') {
+                    list = list.filter(i => i.tipo === this.filter);
+                }
+
+                if (this.screenState === 'empty' || list.length === 0) {
+                    const msgTitle = this.tab === 'library'
+                        ? 'Tu biblioteca offline está vacía'
+                        : 'No hay archivos para este filtro';
+                    const msgDesc = this.tab === 'library'
+                        ? 'Volvé a Catálogo y descargá algún archivo para guardarlo acá.'
+                        : 'Probá seleccionar "Todos" en la barra superior para ver el catálogo completo.';
+
+                    area.innerHTML = `
+                        <div class="bg-white rounded-2xl border border-dashed border-skybrand-300 p-6 text-center space-y-2">
+                            <i class="fa-solid fa-folder-open text-2xl text-skybrand-400"></i>
+                            <h3 class="text-xs font-black text-navy-900">${msgTitle}</h3>
+                            <p class="text-[11px] text-slate-500 leading-relaxed">${msgDesc}</p>
+                            <button onclick="mobileApp.switchTab('catalog'); mobileApp.setFilter('all', document.querySelector('[data-type=all]'));" class="mt-1 px-4 py-2 rounded-xl bg-navy-900 text-mint-400 text-xs font-bold">
+                                Ver todo el catálogo
+                            </button>
+                        </div>
+                    `;
+                    return;
+                }
+
+                const quotaReached = this.dailyDownloadsUsed >= this.plan.maxDiario;
+                const alertHtml = this.quotaAlertMsg ? `
+                    <div class="bg-amber-50 border border-amber-300 text-amber-900 rounded-2xl p-3 text-[11px] space-y-1.5">
+                        <p class="font-bold"><i class="fa-solid fa-ban text-amber-600 mr-1"></i> ${this.quotaAlertMsg}</p>
+                        <button onclick="mobileApp.openPlansModal()" class="text-[10px] font-extrabold bg-navy-900 text-mint-400 px-3 py-1 rounded-lg">
+                            Cambiar de plan para más cupo diario
+                        </button>
+                    </div>
+                ` : '';
+
+                const cardsHtml = list.map(item => {
+                    const isSaved = this.offlineIds.includes(item.id);
+                    const prog = this.progressMap[item.id];
+
+                    let actionHtml = '';
+                    if (prog !== undefined) {
+                        actionHtml = `
+                            <div class="bg-skybrand-50 border border-skybrand-200 rounded-xl p-2.5 space-y-1.5">
+                                <div class="flex justify-between text-[11px] font-bold text-navy-900">
+                                    <span>Descargando a ${this.plan.vel}...</span>
+                                    <span>${prog}%</span>
+                                </div>
+                                <div class="w-full h-2 bg-skybrand-200 rounded-full overflow-hidden">
+                                    <div class="h-full bg-mint-500 transition-all" style="width:${prog}%"></div>
+                                </div>
+                            </div>
+                        `;
+                    } else if (isSaved) {
+                        actionHtml = `
+                            <div class="flex items-center gap-2">
+                                <div class="flex-1 py-2 px-3 rounded-xl bg-mint-100 text-mint-800 text-xs font-extrabold flex items-center justify-center gap-1.5">
+                                    <i class="fa-solid fa-circle-check"></i> Guardado Offline
+                                </div>
+                                <button onclick="mobileApp.removeOffline(${item.id})" title="Quitar" class="py-2 px-3 rounded-xl bg-skybrand-50 text-rose-500 border border-skybrand-200 text-xs">
+                                    <i class="fa-solid fa-trash-can"></i>
+                                </button>
+                            </div>
+                        `;
+                    } else if (quotaReached) {
+                        actionHtml = `
+                            <button onclick="mobileApp.startDownload(${item.id})" class="w-full py-2.5 rounded-xl bg-slate-200 text-slate-600 text-xs font-bold flex items-center justify-center gap-1.5">
+                                <i class="fa-solid fa-lock"></i> Cupo diario agotado (${this.plan.maxDiario}/${this.plan.maxDiario})
+                            </button>
+                        `;
+                    } else {
+                        actionHtml = `
+                            <button onclick="mobileApp.startDownload(${item.id})" class="w-full py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-mint-400 text-xs font-bold flex items-center justify-center gap-1.5 active:scale-[0.99] transition">
+                                <i class="fa-solid fa-cloud-arrow-down"></i> Descargar para ver offline (${item.tamanio})
+                            </button>
+                        `;
+                    }
+
+                    return `
+                        <article class="bg-white rounded-2xl border border-skybrand-200 overflow-hidden shadow-sm">
+                            <div class="aspect-video bg-navy-950 relative border-b border-skybrand-100">
+                                <img src="${item.img}" alt="${item.titulo}" class="w-full h-full object-cover">
+                                <span class="absolute top-2 left-2 bg-navy-900/90 text-skybrand-200 text-[10px] font-extrabold px-2 py-0.5 rounded-md uppercase">
+                                    ${item.tipo}
+                                </span>
+                                <span class="absolute bottom-2 right-2 bg-navy-950/85 text-mint-400 text-[10px] font-mono font-bold px-2 py-0.5 rounded-md">
+                                    ${item.tamanio}
+                                </span>
+                            </div>
+                            <div class="p-3 space-y-1.5">
+                                <div class="flex items-center justify-between text-[10px] text-slate-400 font-medium">
+                                    <span class="text-skybrand-700 font-semibold">${item.canal}</span>
+                                    <span>${item.fecha}</span>
+                                </div>
+                                <h3 class="text-xs font-extrabold text-navy-900 leading-snug">${item.titulo}</h3>
+                                <p class="text-[11px] text-slate-500 leading-relaxed">${item.desc}</p>
+                                <div class="pt-1.5">${actionHtml}</div>
+                            </div>
+                        </article>
+                    `;
+                }).join('');
+
+                area.innerHTML = alertHtml + cardsHtml;
+            }
+        }
+
+        const mobileApp = new MobileApp();
+    </script>
+</body>
+</html>
