@@ -20,10 +20,10 @@
     </style>
 </head>
 <body class="min-h-screen antialiased selection:bg-skybrand-200 selection:text-navy-900">
-<div class="max-w-[390px] mx-auto min-h-screen bg-skybrand-50 shadow-2xl border-x border-skybrand-200 flex flex-col">
+<div class="min-h-screen bg-skybrand-50 flex flex-col lg:grid lg:grid-cols-2">
 
     <!-- Cabecera de marca -->
-    <header class="debit-card-gradient text-white px-5 pt-10 pb-14 rounded-b-[2rem]">
+    <header class="debit-card-gradient text-white px-5 pt-10 pb-14 rounded-b-[2rem] lg:rounded-none lg:flex lg:flex-col lg:justify-center lg:px-20 lg:py-12 lg:min-h-screen">
         <div class="flex items-center gap-2.5">
             <div class="w-11 h-11 rounded-2xl bg-white/15 border border-white/20 flex items-center justify-center">
                 <i class="fa-brands fa-telegram text-2xl"></i>
@@ -36,11 +36,17 @@
                 <p class="text-[11px] text-skybrand-100">Tu contenido de Telegram, siempre a mano</p>
             </div>
         </div>
-        <h1 class="text-2xl font-black mt-7 leading-tight">Bienvenido de nuevo</h1>
-        <p class="text-xs text-skybrand-100 mt-1">Ingresá para ver tus canales y tu biblioteca offline.</p>
+        <h1 class="text-2xl lg:text-4xl font-black mt-7 leading-tight">Bienvenido de nuevo</h1>
+        <p class="text-xs lg:text-sm text-skybrand-100 mt-1">Ingresá para ver tus canales y tu biblioteca offline.</p>
+        <ul class="hidden lg:block mt-8 space-y-3 text-sm text-skybrand-100">
+            <li class="flex items-center gap-3"><i class="fa-solid fa-circle-check text-mint-400"></i> Tus archivos de Telegram ordenados por tipo y categoría</li>
+            <li class="flex items-center gap-3"><i class="fa-solid fa-circle-check text-mint-400"></i> Biblioteca offline para ver tu contenido cuando quieras</li>
+            <li class="flex items-center gap-3"><i class="fa-solid fa-circle-check text-mint-400"></i> Tres planes de velocidad (todos, con mucha paciencia)</li>
+        </ul>
     </header>
 
-    <main class="px-4 -mt-8 pb-8 flex-1">
+    <main class="px-4 -mt-8 pb-8 flex-1 lg:mt-0 lg:pb-0 lg:flex lg:items-center lg:justify-center lg:px-12">
+    <div class="w-full max-w-md mx-auto">
         <div class="bg-white rounded-2xl border border-skybrand-200 shadow-md p-4">
 
             <!-- Aviso al volver del registro -->
@@ -105,6 +111,7 @@
             <a href="registro.html" class="font-extrabold text-skybrand-700 hover:underline">Registrate gratis</a>
         </p>
         <p class="text-center text-[10px] text-slate-400 mt-3 leading-snug px-4">Plan gratuito: 35 KB/s y 2 descargas offline por día. Podés cambiar de plan cuando quieras.</p>
+    </div>
     </main>
 </div>
 
@@ -122,7 +129,7 @@
             const btn = document.getElementById('login-btn');
             btn.disabled = true;
             btn.innerHTML = '<div class="animate-spin rounded-full h-4 w-4 border-2 border-mint-400/30 border-t-mint-400"></div><span>' + label + '</span>';
-            setTimeout(() => { window.location.href = 'televault_v4.html'; }, 900);
+            setTimeout(() => { window.location.href = 'index.html'; }, 900);
         },
         submit(e) {
             e.preventDefault();

@@ -25,7 +25,7 @@
     </style>
 </head>
 <body class="min-h-screen antialiased selection:bg-skybrand-200 selection:text-navy-900">
-<div class="max-w-[390px] mx-auto min-h-screen bg-skybrand-50 shadow-2xl border-x border-skybrand-200 flex flex-col">
+<div class="w-full min-h-screen bg-skybrand-50 flex flex-col">
 
     <header class="bg-navy-900 text-white sticky top-0 z-30 shadow-md px-3.5 py-2.5 flex items-center gap-2.5">
         <a href="login.html" title="Volver al inicio de sesión" class="w-8 h-8 rounded-xl bg-navy-800 hover:bg-navy-700 text-skybrand-200 flex items-center justify-center flex-shrink-0">
@@ -47,10 +47,10 @@
         <p class="text-[11px] text-navy-900 font-medium leading-snug">Registrate en un minuto y empezá con el plan gratuito. Si cambiás de idea, podés subir de plan después.</p>
     </div>
 
-    <main class="p-3.5 flex-1">
-        <form id="reg-form" onsubmit="regApp.submit(event)" class="space-y-3.5" novalidate>
+    <main class="p-3.5 flex-1 w-full max-w-md mx-auto lg:max-w-4xl lg:p-8">
+        <form id="reg-form" onsubmit="regApp.submit(event)" class="space-y-3.5 lg:space-y-0 lg:grid lg:grid-cols-2 lg:gap-4 lg:items-start" novalidate>
 
-            <div id="reg-error" class="hidden bg-rose-50 border border-rose-200 text-rose-600 rounded-xl p-2.5 text-[11px] font-semibold flex items-start gap-2">
+            <div id="reg-error" class="lg:col-span-2 hidden bg-rose-50 border border-rose-200 text-rose-600 rounded-xl p-2.5 text-[11px] font-semibold flex items-start gap-2">
                 <i class="fa-solid fa-triangle-exclamation mt-0.5"></i><span id="reg-error-text"></span>
             </div>
 
@@ -146,7 +146,7 @@
             </section>
 
             <!-- Legales -->
-            <section class="space-y-2 px-0.5">
+            <section class="space-y-2 px-0.5 lg:col-span-2">
                 <label class="flex items-start gap-2 text-[11px] text-slate-600 font-medium cursor-pointer select-none">
                     <input type="checkbox" id="r-terms" class="w-4 h-4 mt-0.5 rounded accent-mint-500">
                     <span>Acepto los <a href="#" class="font-bold text-skybrand-700 underline">Términos y condiciones</a> y la <a href="#" class="font-bold text-skybrand-700 underline">Política de privacidad</a>.</span>
@@ -157,7 +157,7 @@
                 </label>
             </section>
 
-            <button id="reg-btn" type="submit" class="w-full py-3 rounded-xl bg-mint-500 hover:bg-mint-600 text-navy-950 font-black text-xs flex items-center justify-center gap-2 shadow-sm active:scale-[0.99] transition">
+            <button id="reg-btn" type="submit" class="lg:col-span-2 lg:max-w-sm lg:w-full lg:justify-self-center w-full py-3 rounded-xl bg-mint-500 hover:bg-mint-600 text-navy-950 font-black text-xs flex items-center justify-center gap-2 shadow-sm active:scale-[0.99] transition">
                 <i class="fa-solid fa-user-plus"></i> <span>Crear mi cuenta</span>
             </button>
         </form>
